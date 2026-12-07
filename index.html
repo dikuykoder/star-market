@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c0f" />
+  <title>STAR MARKET</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{--bg:#0b0c0f;--panel:#15171c;--panel2:#1c1f26;--gold:#d8b66a;--gold2:#f0d99b;--muted:#9296a0;--line:#2a2d35;--white:#f7f7f5}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:0 16px 30px}
+    .app{max-width:520px;margin:0 auto;padding-top:calc(18px + env(safe-area-inset-top))}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .brand{font-weight:900;letter-spacing:1.6px;font-size:21px;color:var(--gold)}
+    .tag{font-size:10px;letter-spacing:1.4px;color:var(--muted);margin-top:4px}
+    .avatar{width:39px;height:39px;border:1px solid #55482b;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px}
+    .hero{background:linear-gradient(140deg,#242017,#15171c 62%);border:1px solid #51452c;border-radius:22px;padding:22px;margin-bottom:18px;position:relative;overflow:hidden}
+    .hero:after{content:"✦";position:absolute;right:17px;top:3px;font-size:104px;color:#d8b66a12}
+    .eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}
+    h1{font-size:27px;line-height:1.12;margin:12px 0 8px;max-width:260px}
+    .sub{color:#b5b6ba;font-size:13px;line-height:1.5;max-width:280px}
+    .section-title{font-size:16px;font-weight:750;margin:22px 2px 12px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:120px;text-align:left;color:var(--white);cursor:pointer}
+    .tile .ico{font-size:23px;color:var(--gold);margin-bottom:13px}.tile b{display:block;font-size:14px}.tile span{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:5px}
+    .notice{background:#17150f;border:1px solid #4b4028;color:#c9b987;padding:12px 13px;border-radius:13px;font-size:11px;line-height:1.45;margin-top:16px}
+    .nav{position:sticky;bottom:10px;margin:22px -4px 0;background:#17191fef;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:9px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+    .nav button{background:transparent;border:0;color:var(--muted);font-size:10px;padding:8px 2px;border-radius:12px}.nav button.active{background:#30291b;color:var(--gold)}
+    button{font:inherit}.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(110deg,var(--gold),var(--gold2));color:#17130a;font-weight:800;cursor:pointer}
+    .secondary{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;background:var(--panel2);color:var(--white);font-weight:650;margin-top:9px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:11px}
+    label{display:block;color:#b9bbc2;font-size:12px;margin:14px 0 7px}
+    input,select,textarea{width:100%;background:#0f1115;border:1px solid #30333b;border-radius:12px;padding:13px;color:var(--white);font:inherit;outline:none}
+    input:focus,textarea:focus{border-color:var(--gold)}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .muted{color:var(--muted);font-size:12px;line-height:1.5}.price{color:var(--gold);font-size:23px;font-weight:850}
+    .pill{font-size:10px;color:var(--gold);border:1px solid #5b4b2b;padding:5px 8px;border-radius:20px}
+    .hidden{display:none!important}.back{background:none;border:0;color:var(--gold);padding:4px 0 14px;font-weight:650}
+    .order{border-left:3px solid var(--gold);padding-left:12px}.empty{text-align:center;padding:35px 12px;color:var(--muted)}
+    .toast{position:fixed;left:16px;right:16px;bottom:92px;background:#282b32;border:1px solid #484b53;padding:13px;border-radius:12px;text-align:center;font-size:12px;display:none}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><div class="brand">✦ STAR MARKET</div><div class="tag">TELEGRAM STARS MARKETPLACE</div></div>
+    <div class="avatar">✦</div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="eyebrow">GOLD EDITION</div>
+      <h1>Твой рынок<br>цифровых звёзд</h1>
+      <div class="sub">Оставляй заявку, отслеживай её статус и связывайся с администратором в одном месте.</div>
+    </section>
+    <div class="section-title">Что тебя интересует?</div>
+    <div class="grid">
+      <button class="tile" onclick="showPage('buy')"><div class="ico">✦</div><b>Купить Stars</b><span>Выбрать количество и оставить заявку</span></button>
+      <button class="tile" onclick="showPage('sell')"><div class="ico">⇧</div><b>Продать Stars</b><span>Отправить предложение администратору</span></button>
+      <button class="tile" onclick="showPage('orders')"><div class="ico">▤</div><b>Мои заявки</b><span>История и статусы обращений</span></button>
+      <button class="tile" onclick="showPage('support')"><div class="ico">◉</div><b>Поддержка</b><span>Связаться с командой магазина</span></button>
+    </div>
+    <div class="notice">Все заявки на этом этапе обрабатываются вручную администратором. Не отправляй оплату, пока не получишь подтверждение и проверенные реквизиты.</div>
+  </main>
+
+  <main id="buy" class="hidden">
+    <button class="back" onclick="showPage('home')">← На главную</button>
+    <div class="section-title">Купить Stars</div>
+    <div class="card">
+      <div class="row"><b>Новая заявка</b><span class="pill">РУБЛИ · ₽</span></div>
+      <label>Количество Stars</label><input id="buyAmount" type="number" min="50" step="50" placeholder="Например, 1000" />
+      <label>Твой Telegram username</label><input id="buyUser" placeholder="@username" />
+      <label>Комментарий (необязательно)</label><textarea id="buyComment" rows="2" placeholder="Дополнительная информация"></textarea>
+      <div class="row" style="margin:17px 0"><span class="muted">Стоимость</span><span class="price" id="buyPrice">Уточнит администратор</span></div>
+      <button class="primary" onclick="createOrder('Покупка Stars')">Отправить заявку</button>
+      <p class="muted">Цена и доступность подтверждаются администратором до оплаты.</p>
+    </div>
+  </main>
+
+  <main id="sell" class="hidden">
+    <button class="back" onclick="showPage('home')">← На главную</button>
+    <div class="section-title">Продать Stars</div>
+    <div class="card">
+      <div class="row"><b>Предложение о продаже</b><span class="pill">РУБЛИ · ₽</span></div>
+      <label>Количество Stars</label><input id="sellAmount" type="number" min="50" step="50" placeholder="Например, 1000" />
+      <label>Твой Telegram username</label><input id="sellUser" placeholder="@username" />
+      <label>Как с тобой связаться</label><input id="sellContact" placeholder="@username или ссылка" />
+      <label>Комментарий</label><textarea id="sellComment" rows="2" placeholder="Условия или вопросы"></textarea>
+      <button class="primary" style="margin-top:17px" onclick="createOrder('Продажа Stars')">Отправить предложение</button>
+      <p class="muted">Администратор свяжется с тобой и отдельно подтвердит возможность сделки.</p>
+    </div>
+  </main>
+
+  <main id="orders" class="hidden">
+    <button class="back" onclick="showPage('home')">← На главную</button>
+    <div class="section-title">Мои заявки</div>
+    <div id="orderList"></div>
+  </main>
+
+  <main id="support" class="hidden">
+    <button class="back" onclick="showPage('home')">← На главную</button>
+    <div class="section-title">Поддержка</div>
+    <div class="card">
+      <div style="font-size:25px;color:var(--gold);margin-bottom:10px">◉</div>
+      <b>Нужна помощь?</b>
+      <p class="muted">Напиши администратору STAR MARKET. Укажи номер заявки, если вопрос связан с заказом.</p>
+      <button class="primary" onclick="contactAdmin()">Написать администратору</button>
+      <p class="muted">Ссылка на администратора настраивается перед публикацией.</p>
+    </div>
+  </main>
+
+  <nav class="nav">
+    <button class="active" data-page="home" onclick="showPage('home')">⌂<br>Главная</button>
+    <button data-page="buy" onclick="showPage('buy')">✦<br>Купить</button>
+    <button data-page="sell" onclick="showPage('sell')">⇧<br>Продать</button>
+    <button data-page="orders" onclick="showPage('orders')">▤<br>Заявки</button>
+  </nav>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor('#0b0c0f'); tg.setBackgroundColor('#0b0c0f'); }
+  const ADMIN_URL = "https://t.me/CHANGE_ME";
+  let orders = JSON.parse(localStorage.getItem('starMarketOrders') || '[]');
+  function showPage(page){
+    ['home','buy','sell','orders','support'].forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==page));
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+    if(page==='orders') renderOrders();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2800);}
+  function createOrder(type){
+    const buying=type==='Покупка Stars';
+    const amount=Number(document.getElementById(buying?'buyAmount':'sellAmount').value);
+    const user=document.getElementById(buying?'buyUser':'sellUser').value.trim();
+    const comment=document.getElementById(buying?'buyComment':'sellComment').value.trim();
+    if(!Number.isInteger(amount)||amount<50){toast('Укажи количество Stars — минимум 50.');return;}
+    if(!user){toast('Укажи свой Telegram username.');return;}
+    const id='SM-'+Date.now().toString().slice(-7);
+    const order={id,type,amount,user,comment,status:'Ожидает ответа администратора',date:new Date().toLocaleString('ru-RU')};
+    orders.unshift(order);localStorage.setItem('starMarketOrders',JSON.stringify(orders));
+    const message=`Заявка ${id}\nТип: ${type}\nКоличество: ${amount} Stars\nПользователь: ${user}\nКомментарий: ${comment||'—'}`;
+    if(tg?.sendData){tg.sendData(JSON.stringify(order));}
+    else { navigator.clipboard?.writeText(message).catch(()=>{}); }
+    toast('Заявка создана. Дальнейшие действия подтвердит администратор.');
+    showPage('orders');
+  }
+  function renderOrders(){
+    const el=document.getElementById('orderList');
+    if(!orders.length){el.innerHTML='<div class="empty">✦<br><br>Пока заявок нет</div>';return;}
+    el.innerHTML=orders.map(o=>`<div class="card order"><div class="row"><b>${o.type}</b><span class="pill">${o.id}</span></div><p style="margin:9px 0 4px">${o.amount.toLocaleString('ru-RU')} Stars</p><div class="muted">${o.date}<br>${o.status}</div></div>`).join('');
+  }
+  function contactAdmin(){ if(ADMIN_URL.includes('CHANGE_ME')){toast('Сначала укажи username администратора в настройках проекта.');return;} if(tg?.openTelegramLink)tg.openTelegramLink(ADMIN_URL);else window.open(ADMIN_URL,'_blank'); }
+</script>
+</body>
+</html>
